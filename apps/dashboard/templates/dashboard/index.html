@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-secondary mb-0">Panel principal del proyecto base.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-secondary">Registros</div>
+                <div class="display-6 fw-semibold">{{ total_registros }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-secondary">Archivos importados</div>
+                <div class="display-6 fw-semibold">{{ total_archivos }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-secondary">Eventos de auditoría</div>
+                <div class="display-6 fw-semibold">{{ total_auditoria }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

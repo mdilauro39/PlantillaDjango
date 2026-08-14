@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Cargar archivo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="h4 mb-0">Cargar archivo</h1>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Formato esperado:</strong>
+                    CSV o XLSX con las columnas
+                    <code>NOMBRE</code>, <code>CATEGORIA</code> y <code>VALOR</code>.
+                </div>
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.archivo.label_tag }}
+                        {{ form.archivo }}
+                        <div class="form-text">{{ form.archivo.help_text }}</div>
+                        {% for error in form.archivo.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'importaciones:lista' %}" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                        <button class="btn btn-primary" type="submit">
+                            Importar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

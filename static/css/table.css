@@ -1,0 +1,17 @@
+.sort-btn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sort-btn:hover {
+    text-decoration: underline;
+}
+
+.table-loading {
+    opacity: .55;
+    pointer-events: none;
+}

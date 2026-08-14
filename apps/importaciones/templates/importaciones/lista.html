@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Importaciones{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Importaciones</h1>
+        <p class="text-secondary mb-0">Historial de archivos procesados.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'importaciones:cargar' %}">
+        Nueva importación
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Archivo</th>
+                        <th>Tipo</th>
+                        <th>Filas</th>
+                        <th>Estado</th>
+                        <th>Usuario</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for archivo in archivos %}
+                    <tr>
+                        <td>{{ archivo.nombre_original }}</td>
+                        <td>{{ archivo.extension|upper }}</td>
+                        <td>{{ archivo.filas }}</td>
+                        <td>
+                            <span class="badge text-bg-{% if archivo.estado == 'PROCESADO' %}success{% elif archivo.estado == 'ERROR' %}danger{% else %}warning{% endif %}">
+                                {{ archivo.get_estado_display }}
+                            </span>
+                        </td>
+                        <td>{{ archivo.usuario }}</td>
+                        <td>{{ archivo.subido_en|date:"d/m/Y H:i" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6" class="text-center py-4">No hay importaciones.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% include "includes/pagination.html" with page_obj=page_obj %}
+{% endblock %}
